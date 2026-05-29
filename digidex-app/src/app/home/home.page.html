@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Digidex</ion-title>
+  </ion-toolbar>
+  <!-- Barra de búsqueda -->
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar Digimon..."
+      (ionChange)="onSearch($event)"
+      debounce="300">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Mensaje de error -->
+  <ion-card *ngIf="error" color="danger">
+    <ion-card-content>
+      <p>{{ error }}</p>
+      <ion-button (click)="loadDigimons()" size="small">Reintentar</ion-button>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Skeleton loading -->
+  <div *ngIf="isLoading" class="skeleton-container">
+    <ion-skeleton-text *ngFor="let item of [1, 2, 3, 4, 5]" animated></ion-skeleton-text>
+  </div>
+
+  <!-- Lista de Digimon -->
+  <ion-refresher slot="fixed" (ionRefresh)="onRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div *ngIf="!isLoading && filteredDigimons.length > 0">
+    <ion-list>
+      <ion-card *ngFor="let digimon of filteredDigimons" (click)="goToDetails(digimon)" class="digimon-card">
+        <ion-card-header>
+          <img [src]="getDigimonImage(digimon)" alt="{{ digimon.name }}" class="digimon-image">
+        </ion-card-header>
+        <ion-card-content>
+          <ion-card-title>{{ digimon.name }}</ion-card-title>
+          <p class="level">Nivel: <ion-badge color="secondary">{{ getDigimonLevel(digimon) }}</ion-badge></p>
+          <p class="type">Tipo: <ion-badge color="tertiary">{{ getDigimonType(digimon) }}</ion-badge></p>
+        </ion-card-content>
+      </ion-card>
+    </ion-list>
+  </div>
+
+  <!-- Sin resultados -->
+  <div *ngIf="!isLoading && filteredDigimons.length === 0" class="no-results">
+    <ion-icon name="search" size="large"></ion-icon>
+    <p>No se encontraron Digimon</p>
+  </div>
+</ion-content>

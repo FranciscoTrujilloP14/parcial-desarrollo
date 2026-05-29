@@ -1,0 +1,104 @@
+:host, :host.ion-page-invisible, :host.ion-page-hidden {
+  display: flex !important;
+  flex-direction: column !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  width: 100% !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  background: var(--ion-background-color, #ffffff) !important;
+}
+
+.details-container {
+  padding: 16px 0;
+}
+
+.digimon-detail-card {
+  margin: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.image-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 30px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 250px;
+}
+
+.digimon-detail-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.digimon-name {
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin: 16px 0;
+}
+
+.skeleton-container {
+  padding: 16px;
+
+  ion-skeleton-text {
+    margin: 12px 0;
+  }
+}
+
+.mt-3 {
+  margin-top: 12px;
+}
+
+ion-item {
+  margin: 8px 0;
+}
+
+ion-label {
+  color: #667eea;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+// Nuevas secciones
+.section-container {
+  margin-top: 24px;
+  padding: 0 16px;
+
+  h3 {
+    font-size: 16px;
+    font-weight: bold;
+    color: #667eea;
+    margin: 16px 0 12px 0;
+  }
+}
+
+ion-chip {
+  margin: 4px 4px 4px 0;
+}
+
+.description-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ion-text-color, #333);
+  display: block;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.skill-description {
+  font-size: 12px;
+  color: var(--ion-text-color-rgb, #999);
+  margin-top: 4px;
+}
+
+ion-text {
+  font-size: 14px;
+  color: var(--ion-text-color, #333);
+}

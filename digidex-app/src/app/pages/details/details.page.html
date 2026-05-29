@@ -1,0 +1,172 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="digimon">{{ digimon.name | capitalize }}</ion-title>
+    <ion-title *ngIf="!digimon">Detalles</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Mensaje de error -->
+  <ion-card *ngIf="error" color="danger" class="ion-margin">
+    <ion-card-content>
+      <div style="display: flex; align-items: center; justify-content: space-between;">
+        <p>{{ error }}</p>
+        <ion-button routerLink="/home" size="small" fill="clear" color="light">
+          <ion-icon name="home-outline" slot="start"></ion-icon>
+          Inicio
+        </ion-button>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Skeleton Loader de Carga -->
+  <div *ngIf="isLoading" class="skeleton-container">
+    <ion-card class="digimon-detail-card">
+      <div class="image-container">
+        <ion-skeleton-text animated style="width: 150px; height: 150px; border-radius: 50%;"></ion-skeleton-text>
+      </div>
+      <div class="skeleton-container">
+        <ion-skeleton-text animated style="width: 60%; height: 24px; margin: 16px auto;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 80%; height: 14px; margin: 8px 0;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 90%; height: 14px; margin: 8px 0;"></ion-skeleton-text>
+        <ion-skeleton-text animated style="width: 70%; height: 14px; margin: 8px 0;"></ion-skeleton-text>
+      </div>
+    </ion-card>
+  </div>
+
+  <!-- Detalle del Digimon -->
+  <div *ngIf="!isLoading && digimon" class="details-container">
+    <ion-card class="digimon-detail-card">
+      <!-- Contenedor con gradiente e imagen -->
+      <div class="image-container">
+        <img [src]="getDigimonImage()" alt="{{ digimon.name }}" class="digimon-detail-image">
+      </div>
+
+      <!-- Nombre principal -->
+      <div class="digimon-name">{{ digimon.name | capitalize }}</div>
+
+      <ion-card-content>
+        <!-- Descripción -->
+        <div class="section-container">
+          <h3>Descripción</h3>
+          <p class="description-text">{{ getEnglishDescription() }}</p>
+        </div>
+
+        <hr class="mt-3" style="border: none; border-top: 1px solid rgba(0,0,0,0.08);" />
+
+        <!-- Datos Principales -->
+        <div class="section-container">
+          <h3>Datos Básicos</h3>
+          <ion-list lines="none">
+            <ion-item>
+              <ion-label>Nivel</ion-label>
+              <ion-badge color="secondary" slot="end">{{ getDigimonLevel() }}</ion-badge>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label>Tipo</ion-label>
+              <ion-badge color="tertiary" slot="end">{{ getDigimonType() }}</ion-badge>
+            </ion-item>
+            
+            <ion-item>
+              <ion-label>Atributo</ion-label>
+              <ion-badge color="success" slot="end">{{ getDigimonAttribute() }}</ion-badge>
+            </ion-item>
+
+            <ion-item>
+              <ion-label>Anticuerpo X</ion-label>
+              <ion-badge [color]="digimon.xAntibody ? 'warning' : 'medium'" slot="end">
+                {{ digimon.xAntibody ? 'Sí' : 'No' }}
+              </ion-badge>
+            </ion-item>
+
+            <ion-item *ngIf="digimon.releaseDate">
+              <ion-label>Fecha Lanzamiento</ion-label>
+              <ion-note slot="end" style="font-size: 14px; font-weight: 500;">{{ digimon.releaseDate }}</ion-note>
+            </ion-item>
+          </ion-list>
+        </div>
+
+        <!-- Campos Digitales (si existen) -->
+        <div class="section-container" *ngIf="digimon.fields && digimon.fields.length > 0">
+          <h3>Campos Digitales</h3>
+          <div style="display: flex; flex-wrap: wrap;">
+            <ion-chip *ngFor="let field of digimon.fields">
+              <ion-avatar *ngIf="field.image">
+                <img [src]="field.image" alt="{{ field.field }}">
+              </ion-avatar>
+              <ion-label style="font-size: 12px; font-weight: bold; text-transform: uppercase;">{{ field.field }}</ion-label>
+            </ion-chip>
+          </div>
+        </div>
+
+        <!-- Habilidades (si existen) -->
+        <div class="section-container" *ngIf="digimon.skills && digimon.skills.length > 0">
+          <h3>Habilidades</h3>
+          <ion-list lines="inset">
+            <ion-item *ngFor="let skill of digimon.skills">
+              <ion-label>
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <strong style="color: var(--ion-color-primary, #667eea); font-size: 15px;">{{ skill.skill }}</strong>
+                  <span *ngIf="skill.translation" style="font-size: 12px; opacity: 0.8; font-style: italic;">
+                    (Trad: {{ skill.translation }})
+                  </span>
+                </div>
+                <p class="skill-description" *ngIf="skill.description" style="margin-top: 6px; line-height: 1.4;">
+                  {{ skill.description }}
+                </p>
+              </ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+
+        <!-- Evoluciones Previas (si existen) -->
+        <div class="section-container" *ngIf="digimon.priorEvolutions && digimon.priorEvolutions.length > 0">
+          <h3>Evoluciones Previas</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <ion-chip 
+              *ngFor="let evo of digimon.priorEvolutions" 
+              (click)="goToDigimonByName(evo.digimon)"
+              button 
+              detail="false"
+              style="padding: 6px 12px; background: rgba(118, 75, 162, 0.1); border: 1px solid rgba(118, 75, 162, 0.2); margin: 0;">
+              <ion-avatar *ngIf="evo.image">
+                <img [src]="evo.image" alt="{{ evo.digimon }}">
+              </ion-avatar>
+              <ion-label style="font-size: 13px; font-weight: 600; color: #764ba2;">
+                {{ evo.digimon }}
+              </ion-label>
+              <ion-icon name="chevron-forward-outline" style="font-size: 14px; margin-left: 4px; opacity: 0.7; color: #764ba2;"></ion-icon>
+            </ion-chip>
+          </div>
+        </div>
+
+        <!-- Siguientes Evoluciones (si existen) -->
+        <div class="section-container" *ngIf="digimon.nextEvolutions && digimon.nextEvolutions.length > 0">
+          <h3>Siguientes Evoluciones</h3>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <ion-chip 
+              *ngFor="let evo of digimon.nextEvolutions" 
+              (click)="goToDigimonByName(evo.digimon)"
+              button 
+              detail="false"
+              style="padding: 6px 12px; background: rgba(102, 126, 234, 0.1); border: 1px solid rgba(102, 126, 234, 0.2); margin: 0;">
+              <ion-avatar *ngIf="evo.image">
+                <img [src]="evo.image" alt="{{ evo.digimon }}">
+              </ion-avatar>
+              <ion-label style="font-size: 13px; font-weight: 600; color: #667eea;">
+                {{ evo.digimon }}
+              </ion-label>
+              <ion-icon name="chevron-forward-outline" style="font-size: 14px; margin-left: 4px; opacity: 0.7; color: #667eea;"></ion-icon>
+            </ion-chip>
+          </div>
+        </div>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+

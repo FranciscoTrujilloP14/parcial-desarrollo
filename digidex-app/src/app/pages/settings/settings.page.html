@@ -1,0 +1,80 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Configuración</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card class="settings-card">
+    <ion-card-header>
+      <ion-card-title>Preferencias</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-list>
+        <!-- Modo Oscuro -->
+        <ion-item>
+          <ion-label>Modo Oscuro</ion-label>
+          <ion-toggle
+            [(ngModel)]="isDarkMode"
+            (ionChange)="onDarkModeChange()">
+          </ion-toggle>
+        </ion-item>
+
+        <!-- Notificaciones -->
+        <ion-item>
+          <ion-label>Notificaciones</ion-label>
+          <ion-toggle
+            [(ngModel)]="notificationsEnabled"
+            (ionChange)="onNotificationsChange()">
+          </ion-toggle>
+        </ion-item>
+
+        <!-- Auto Refresh -->
+        <ion-item>
+          <ion-label>Actualización Automática</ion-label>
+          <ion-toggle
+            [(ngModel)]="autoRefresh"
+            (ionChange)="onAutoRefreshChange()">
+          </ion-toggle>
+        </ion-item>
+
+        <!-- Intervalo de Actualización -->
+        <ion-item *ngIf="autoRefresh">
+          <ion-label position="stacked">Intervalo de Actualización (segundos)</ion-label>
+          <ion-range
+            [(ngModel)]="refreshInterval"
+            min="5"
+            max="60"
+            step="5"
+            (ionChange)="onRefreshIntervalChange()">
+          </ion-range>
+          <ion-text slot="end">{{ refreshInterval }}s</ion-text>
+        </ion-item>
+      </ion-list>
+
+      <!-- Botones de acción -->
+      <div class="action-buttons">
+        <ion-button expand="block" color="secondary" (click)="resetSettings()">
+          <ion-icon slot="start" name="refresh"></ion-icon>
+          Restablecer Configuración
+        </ion-button>
+      </div>
+
+      <!-- Información -->
+      <ion-card class="info-card">
+        <ion-card-header>
+          <ion-card-title>Información</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <p><strong>Aplicación:</strong> Digidex</p>
+          <p><strong>Versión:</strong> 1.0.0</p>
+          <p><strong>API:</strong> Digimon API - Vercel</p>
+        </ion-card-content>
+      </ion-card>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

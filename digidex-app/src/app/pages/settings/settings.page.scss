@@ -1,0 +1,38 @@
+.settings-card {
+  margin: 16px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-card {
+  margin-top: 20px;
+  background: #f5f5f5;
+
+  p {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+}
+
+.action-buttons {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+ion-item {
+  margin: 10px 0;
+}
+
+ion-label {
+  font-weight: 500;
+  color: #333;
+}
+
+ion-range {
+  width: 100%;
+}
+
+ion-text {
+  font-weight: bold;
+  color: #667eea;
+}

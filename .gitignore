@@ -1,0 +1,16 @@
+# Ignore node_modules
+node_modules/
+digidex-app/node_modules/
+
+# Ignore backups of nested .git
+.git_backup
+**/_git_backup
+**/.git_backup
+
+# Ignore build artifacts
+www/
+digidex-app/www/
+dist/
+digidex-app/dist/
+.angular/
+digidex-app/.angular/
